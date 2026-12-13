@@ -6,6 +6,7 @@ interface AuthState {
   userEmail: string | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<string | null>;
+  signInWithGoogle: () => Promise<string | null>;
   signOut: () => Promise<void>;
 }
 
@@ -14,6 +15,7 @@ const AuthCtx = createContext<AuthState>({
   userEmail: null,
   loading: true,
   signIn: async () => "Supabase সেটআপ করা হয়নি",
+  signInWithGoogle: async () => "Supabase সেটআপ করা হয়নি",
   signOut: async () => {},
 });
 
@@ -42,13 +44,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return error ? error.message : null;
   };
 
+  const signInWithGoogle = async (): Promise<string | null> => {
+    if (!supabase) return "Supabase সেটআপ করা হয়নি — অ্যাডমিন লগইন আপাতত বন্ধ আছে।";
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}/donors` },
+    });
+    return error ? error.message : null;
+  };
+
   const signOut = async () => {
     if (supabase) await supabase.auth.signOut();
     setUserEmail(null);
   };
 
   return (
-    <AuthCtx.Provider value={{ configured: isConfigured, userEmail, loading, signIn, signOut }}>
+    <AuthCtx.Provider value={{ configured: isConfigured, userEmail, loading, signIn, signInWithGoogle, signOut }}>
       {children}
     </AuthCtx.Provider>
   );
