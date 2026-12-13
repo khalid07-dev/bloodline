@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle2, Phone } from "lucide-react";
-import { fetchDonors, sortAvailableOldestFirst, type Donor } from "../lib/donors";
+import { fetchDonors, sortAvailableOldestFirst, sortByDaysLeft, type Donor } from "../lib/donors";
 import { bn, isAvailable } from "../lib/availability";
 import DonorCard from "../components/DonorCard";
 import { EmptyState, LoadingState } from "../components/Shared";
@@ -17,7 +17,10 @@ export default function Available() {
   }, [version]);
 
   const available = useMemo(
-    () => sortAvailableOldestFirst(donors.filter((d) => isAvailable(d.last_donation_date))),
+    () =>
+      sortByDaysLeft(
+        sortAvailableOldestFirst(donors.filter((d) => isAvailable(d.last_donation_date)))
+      ),
     [donors]
   );
 
@@ -27,11 +30,11 @@ export default function Available() {
         <CheckCircle2 className="mx-auto h-10 w-10" />
         <h1 className="mt-2 text-3xl font-extrabold">উপলব্ধ ডোনার</h1>
         <p className="mt-1 opacity-90">
-          এই ডোনাররা এখনই রক্ত দিতে পারবেন — শেষ দানের ১২০ দিন পেরিয়ে গেছে, অথবা কখনো দেননি।
+          এই ডোনাররা রক্ত দেওয়ার জন্য প্রস্তুত — শেষ দানের ১২০ দিন পেরিয়ে গেছে, অথবা কখনো দেননি।
         </p>
         {!loading && (
           <p className="mt-3 inline-block rounded-full bg-white px-4 py-1.5 text-sm font-bold text-emerald-700">
-            মোট {bn(available.length)} জন উপলব্ধ
+            মোট {bn(available.length)} জন Available
           </p>
         )}
       </div>

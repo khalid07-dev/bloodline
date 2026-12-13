@@ -61,8 +61,10 @@ export function formatDateObj(d: Date | null | undefined): string {
   return bn(`${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`);
 }
 
+/** Status label — English only, as shown on donor rows everywhere. */
 export function availabilityLabel(lastDonationDate: string | null | undefined): string {
   const left = daysLeft(lastDonationDate);
-  if (left <= 0) return "এখন রক্ত দিতে পারবেন";
-  return `আর ${bn(left)} দিন বাকি`;
+  if (left <= 0) return "Available";
+  if (left === 1) return "1 Day Left";
+  return `${left} Days Left`;
 }

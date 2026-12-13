@@ -55,7 +55,7 @@ export default function Home() {
           {[
             { n: "১", t: "অ্যাডমিন সাইন ইন করুন", d: "ইউজার আইডি ও পাসওয়ার্ড দিয়ে সাইন ইন করলেই ডোনার তালিকা খুলবে।" },
             { n: "২", t: "ডোনার যুক্ত করুন", d: "নাম, ফোন, ব্লাড গ্রুপ ও শেষ দানের তারিখ দিয়ে নতুন ডোনার রেজিস্ট্রেশন করুন।" },
-            { n: "৩", t: "প্রয়োজনে খুঁজে কল করুন", d: "তালিকায় দেখা যায় কে এখন রক্ত দিতে পারবেন আর কার আর কতদিন বাকি — সরাসরি কল করুন।" },
+            { n: "৩", t: "প্রয়োজনে খুঁজে কল করুন", d: "তালিকায় দেখা যায় কে Available আর কার কতদিন বাকি — সরাসরি কল করুন।" },
           ].map((s) => (
             <div key={s.n} className="rounded-2xl border border-rose-100 bg-white p-6 text-center shadow-sm transition hover:shadow-md">
               <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-rose-800 to-red-600 text-xl font-extrabold text-white shadow">

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Search } from "lucide-react";
+import { CheckCircle2, Clock, Droplets, Search } from "lucide-react";
 import { BLOOD_GROUPS, DISTRICTS, fetchDonors, sortByDaysLeft, type Donor } from "../lib/donors";
-import { bn, daysLeft, isAvailable } from "../lib/availability";
+import { bn, isAvailable } from "../lib/availability";
 import DonorCard from "../components/DonorCard";
 import { EmptyState, LoadingState } from "../components/Shared";
 
@@ -41,15 +41,34 @@ export default function Donors() {
     return sortByDaysLeft(list);
   }, [donors, blood, district, availOnly, q]);
 
+  const availableCount = useMemo(
+    () => donors.filter((d) => isAvailable(d.last_donation_date)).length,
+    [donors]
+  );
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-3xl font-extrabold text-slate-900">সব ডোনার</h1>
-      <p className="mt-1 text-slate-600">
-        তালিকাটি সাজানো হয়েছে যিনি সবচেয়ে তাড়াতাড়ি রক্ত দিতে পারবেন তাঁকে আগে রেখে।
+      {/* শিরোনাম — রেফারেন্স ছবির মতো */}
+      <div className="text-center">
+        <div className="flex items-center justify-center gap-3">
+          <span className="hidden h-px flex-1 bg-rose-300 sm:block" />
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-rose-700 to-red-600 text-white shadow-md">
+            <Droplets className="h-6 w-6" fill="currentColor" />
+          </span>
+          <h1 className="text-3xl font-extrabold sm:text-4xl">
+            <span className="text-[#dc2626]">রক্তদাতা</span> <span className="text-slate-900">তালিকা</span>
+          </h1>
+          <span className="hidden h-px flex-1 bg-rose-300 sm:block" />
+        </div>
         {!loading && donors.length > 0 && (
-          <> মোট <span className="font-bold text-rose-700">{bn(filtered.length)}</span> জন ডোনার পাওয়া গেছে।</>
+          <p className="mt-3 inline-block rounded-full bg-rose-100 px-4 py-1.5 text-sm font-bold text-rose-800">
+            মোট {bn(donors.length)} জন • {bn(availableCount)} জন Available
+          </p>
         )}
-      </p>
+        <p className="mt-2 text-sm text-slate-500">
+          তালিকাটি সাজানো হয়েছে যিনি সবচেয়ে তাড়াতাড়ি রক্ত দিতে পারবেন তাঁকে আগে রেখে।
+        </p>
+      </div>
 
       {/* Filters */}
       <div className="mt-6 flex flex-col gap-2 rounded-2xl border border-rose-100 bg-white p-3 shadow-sm sm:flex-row sm:flex-wrap">
@@ -96,11 +115,18 @@ export default function Donors() {
       </div>
 
       {!loading && filtered.length > 0 && (
-        <p className="mt-6 text-center text-xs text-slate-400">
-          উপলব্ধ ডোনার সবুজ চিহ্নে দেখানো হয়। শেষ রক্তদানের ১২০ দিন পর আবার রক্ত দেওয়া যায় —{" "}
-          {filtered.filter((d) => daysLeft(d.last_donation_date) === 0).length > 0 &&
-            `${bn(filtered.filter((d) => daysLeft(d.last_donation_date) === 0).length)} জন এখন দিতে পারবেন।`}
-        </p>
+        <div className="mt-8 flex flex-col items-center gap-3 rounded-2xl border border-rose-100 bg-white px-5 py-4 text-center shadow-sm sm:flex-row sm:justify-center">
+          <span className="rounded-full bg-[#dc2626] px-4 py-1.5 text-sm font-bold text-white">স্ট্যাটাস:</span>
+          <span className="flex items-center gap-1.5 rounded-full bg-[#dcfce7] px-3.5 py-1.5 text-sm font-bold text-[#15803d]">
+            <CheckCircle2 className="h-4 w-4" /> Available
+          </span>
+          <span className="text-sm text-slate-600">— রক্ত দেওয়ার জন্য প্রস্তুত</span>
+          <span className="hidden text-slate-300 sm:block">|</span>
+          <span className="flex items-center gap-1.5 rounded-full bg-[#fef3c7] px-3.5 py-1.5 text-sm font-bold text-amber-800">
+            <Clock className="h-4 w-4" /> 1–3 Days Left
+          </span>
+          <span className="text-sm text-slate-600">— পরের দানের আগে বাকি দিন</span>
+        </div>
       )}
     </div>
   );

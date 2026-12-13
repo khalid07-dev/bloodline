@@ -1,9 +1,20 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Calendar, Droplets, Hash, MapPin, Phone, Trash2, Pencil, HeartHandshake } from "lucide-react";
+import {
+  Calendar,
+  CheckCircle2,
+  Clock,
+  Droplets,
+  Hash,
+  MapPin,
+  Phone,
+  Trash2,
+  Pencil,
+  HeartHandshake,
+} from "lucide-react";
 import type { Donor } from "../lib/donors";
 import { deleteDonor, markDonatedToday } from "../lib/donors";
-import { availabilityLabel, bn, daysLeft, formatDateBn, formatDateObj, isAvailable, nextEligibleDate } from "../lib/availability";
+import { availabilityLabel, bn, formatDateBn, formatDateObj, isAvailable, nextEligibleDate } from "../lib/availability";
 import { useAuth } from "../lib/auth";
 
 function initials(name: string): string {
@@ -11,14 +22,17 @@ function initials(name: string): string {
   return parts.slice(0, 2).map((p) => p[0]).join("").toUpperCase();
 }
 
-/** লম্বা তালিকার এক সারি — পুরো প্রস্থ জুড়ে একজন ডোনার। */
+/**
+ * লম্বা তালিকার এক সারি — রেফারেন্স ছবির মতো:
+ * গোল ছবি, নাম + ফোন + ঠিকানা, লাল ব্লাড-গ্রুপ ব্যাজ,
+ * সবুজ/অ্যাম্বার স্ট্যাটাস পিল, সবুজ "কল করুন" বোতাম।
+ */
 export default function DonorCard({ donor, onChanged, tone }: { donor: Donor; onChanged: () => void; tone?: boolean }) {
   const { userEmail } = useAuth();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const available = isAvailable(donor.last_donation_date);
-  const left = daysLeft(donor.last_donation_date);
   const next = nextEligibleDate(donor.last_donation_date);
 
   const handleDonated = async () => {
@@ -53,63 +67,63 @@ export default function DonorCard({ donor, onChanged, tone }: { donor: Donor; on
 
   return (
     <article
-      className={`rounded-2xl border shadow-sm transition hover:shadow-md ${
-        tone ? "border-rose-100 bg-rose-50/50" : "border-rose-100 bg-white"
+      className={`rounded-2xl border shadow-sm transition hover:shadow-lg hover:shadow-rose-200/60 ${
+        tone ? "border-rose-100 bg-rose-50/60" : "border-rose-100 bg-white"
       } ${available ? "ring-1 ring-emerald-100" : ""}`}
     >
       <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5">
-        {/* ছবি */}
+        {/* গোল ছবি — লাল রিং */}
         {donor.photo_url ? (
           <img
             src={donor.photo_url}
             alt={donor.name}
-            className="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-rose-200"
+            className="h-20 w-20 shrink-0 rounded-full object-cover ring-2 ring-rose-400"
           />
         ) : (
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-rose-800 to-red-600 text-xl font-bold text-white shadow">
+          <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-rose-800 to-red-600 text-2xl font-bold text-white shadow ring-2 ring-rose-300">
             {initials(donor.name)}
           </span>
         )}
 
         {/* নাম + ফোন + ঠিকানা */}
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-lg font-bold text-slate-900">{donor.name}</h3>
-            <span className="rounded-full bg-rose-700 px-2.5 py-0.5 text-xs font-bold text-white">
-              {donor.blood_group}
-            </span>
-            {available && (
-              <span className="flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
-                <span className="h-2 w-2 rounded-full bg-emerald-600" />
-                উপলব্ধ
-              </span>
-            )}
-          </div>
-          <a href={`tel:${donor.phone}`} className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-rose-700">
-            <Phone className="h-4 w-4 text-rose-600" /> {bn(donor.phone)}
+          <h3 className="text-lg font-extrabold text-slate-900 sm:text-xl">{donor.name}</h3>
+          <a
+            href={`tel:${donor.phone}`}
+            className="mt-1 flex items-center gap-1.5 text-base font-bold text-slate-800 hover:text-rose-700"
+          >
+            <Phone className="h-4 w-4 shrink-0 text-rose-600" /> {bn(donor.phone)}
           </a>
           {donor.district && (
             <p className="mt-0.5 flex items-center gap-1.5 text-sm text-slate-500">
-              <MapPin className="h-4 w-4 text-slate-400" /> {donor.district}
+              <MapPin className="h-4 w-4 shrink-0 text-slate-400" /> {donor.district}
               {donor.address ? `, ${donor.address}` : ""}
             </p>
           )}
         </div>
 
-        {/* উপলব্ধতা — ডানদিকে */}
-        <div className="shrink-0 sm:text-right">
-          <p
-            className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-sm font-bold ${
-              available ? "bg-emerald-600 text-white shadow-sm" : "bg-rose-100 text-rose-800"
-            }`}
-          >
-            {available ? "✓ " : ""}
-            {availabilityLabel(donor.last_donation_date)}
-          </p>
-          <p className="mt-1.5 text-xs text-slate-500">
-            পরের দান: {next ? formatDateObj(next) : "যেকোনো সময়"}
-          </p>
-        </div>
+        {/* ব্লাড গ্রুপ — লাল পিল */}
+        <span className="shrink-0 self-start rounded-full bg-[#dc2626] px-4 py-1.5 text-base font-extrabold text-white shadow-sm sm:self-auto">
+          {donor.blood_group}
+        </span>
+
+        {/* স্ট্যাটাস পিল — সবুজ Available / অ্যাম্বার N Days Left */}
+        <span
+          className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold shadow-sm ${
+            available ? "bg-[#dcfce7] text-[#15803d]" : "bg-[#fef3c7] text-amber-800"
+          }`}
+        >
+          {available ? <CheckCircle2 className="h-4 w-4" /> : <Clock className="h-4 w-4" />}
+          {availabilityLabel(donor.last_donation_date)}
+        </span>
+
+        {/* কল করুন — সবুজ বোতাম */}
+        <a
+          href={`tel:${donor.phone}`}
+          className="flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#15803d] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#166534]"
+        >
+          <Phone className="h-4 w-4" /> কল করুন
+        </a>
       </div>
 
       {/* তথ্য + অ্যাডমিন কাজ */}
@@ -127,9 +141,6 @@ export default function DonorCard({ donor, onChanged, tone }: { donor: Donor; on
             <Hash className="h-4 w-4 text-rose-500" />
             পরের দান: <b className="text-slate-800">{next ? formatDateObj(next) : "যেকোনো সময়"}</b>
           </span>
-          {!available && left > 0 && (
-            <span className="font-semibold text-rose-700">আর {bn(left)} দিন বাকি</span>
-          )}
         </div>
 
         {userEmail && (
