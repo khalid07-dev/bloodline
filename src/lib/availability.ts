@@ -12,9 +12,19 @@ function startOfDay(d: Date): Date {
   return c;
 }
 
+function parseDateLocal(dateStr: string): Date | null {
+  // "YYYY-MM-DD" — UTC হিসেবে parse করলে ঢাকার চেয়ে পেছনের টাইমজোনে
+  // আগের দিন দেখায়। তাই বছর-মাস-দিন ভেঙে লোকাল তারিখ বানানো হয়।
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(dateStr.trim());
+  if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const d = new Date(dateStr);
+  return Number.isNaN(d.getTime()) ? null : startOfDay(d);
+}
+
 export function nextEligibleDate(lastDonationDate: string | null | undefined): Date | null {
   if (!lastDonationDate) return null; // কখনো দেননি — এখনই দিতে পারবেন
-  const last = startOfDay(new Date(lastDonationDate));
+  const last = parseDateLocal(lastDonationDate);
+  if (!last) return null;
   return new Date(last.getTime() + DONATION_GAP_DAYS * DAY_MS);
 }
 
@@ -39,8 +49,8 @@ export function bn(n: number | string): string {
 
 export function formatDateBn(dateStr: string | null | undefined): string {
   if (!dateStr) return "এখনো দেননি";
-  const d = new Date(dateStr);
-  if (Number.isNaN(d.getTime())) return "—";
+  const d = parseDateLocal(dateStr);
+  if (!d) return "—";
   return bn(`${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`);
 }
 
