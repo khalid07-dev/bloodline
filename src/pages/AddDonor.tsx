@@ -31,7 +31,7 @@ function fileToThumb(file: File): Promise<string> {
   });
 }
 
-const inputCls = "w-full rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-[#b91c1c] focus:ring-1 focus:ring-[#b91c1c]";
+const inputCls = "w-full rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-[#be123c] focus:ring-1 focus:ring-[#be123c]";
 
 export default function AddDonor() {
   const [params] = useSearchParams();
@@ -113,18 +113,18 @@ export default function AddDonor() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
-      <h1 className="text-3xl font-extrabold text-slate-900">{editId ? "ডোনারের তথ্য সম্পাদনা" : "ডোনার হিসেবে যুক্ত হোন"}</h1>
+      <h1 className="text-3xl font-extrabold text-slate-900">{editId ? "ডোনারের তথ্য সম্পাদনা" : "নতুন ডোনার যুক্ত করুন"}</h1>
       <p className="mt-1 text-slate-600">
-        {editId ? "তথ্য বদলে সংরক্ষণ করুন।" : "ফরমটি পূরণ করুন — আপনার তথ্য প্রয়োজনে রোগীর পরিবার দেখতে পাবে।"}
+        {editId ? "তথ্য বদলে সংরক্ষণ করুন।" : "অ্যাডমিন হিসেবে নতুন ডোনারের তথ্য পূরণ করুন।"}
       </p>
 
       <form onSubmit={submit} className="mt-6 space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         {/* ছবি — শুধু ডিভাইস থেকে, কোনো URL ফিল্ড নেই */}
         <div className="flex items-center gap-4">
           {photo ? (
-            <img src={photo} alt="ডোনারের ছবি" className="h-20 w-20 rounded-full object-cover ring-2 ring-red-100" />
+            <img src={photo} alt="ডোনারের ছবি" className="h-20 w-20 rounded-full object-cover ring-2 ring-rose-100" />
           ) : (
-            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-red-100 text-2xl font-bold text-[#b91c1c]">
+            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-rose-100 text-2xl font-bold text-[#be123c]">
               {name.trim() ? name.trim()[0] : "?"}
             </span>
           )}
@@ -139,7 +139,7 @@ export default function AddDonor() {
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="flex items-center gap-2 rounded-full bg-red-50 px-4 py-2 text-sm font-bold text-[#b91c1c] hover:bg-red-100"
+              className="flex items-center gap-2 rounded-full bg-rose-50 px-4 py-2 text-sm font-bold text-[#be123c] hover:bg-rose-100"
             >
               <Camera className="h-4 w-4" /> {photo ? "ছবি বদলান" : "নিজের ছবি যুক্ত করুন"}
             </button>
@@ -160,7 +160,7 @@ export default function AddDonor() {
         <div>
           <label className="mb-1 block text-sm font-bold text-slate-700">মোবাইল নম্বর *</label>
           <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="01XXXXXXXXX" inputMode="tel" className={inputCls} />
-          <p className="mt-1 text-xs text-slate-400">এই নম্বরে রোগীর পরিবার কল করবে।</p>
+          <p className="mt-1 text-xs text-slate-400">প্রয়োজনে এই নম্বরে কল করা হবে।</p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -186,7 +186,7 @@ export default function AddDonor() {
         <div>
           <label className="mb-1 block text-sm font-bold text-slate-700">শেষ রক্তদান</label>
           <label className="mb-2 flex cursor-pointer items-center gap-2 text-sm font-semibold text-slate-700">
-            <input type="checkbox" checked={neverDonated} onChange={(e) => setNeverDonated(e.target.checked)} className="h-4 w-4 accent-[#b91c1c]" />
+            <input type="checkbox" checked={neverDonated} onChange={(e) => setNeverDonated(e.target.checked)} className="h-4 w-4 accent-[#be123c]" />
             কখনো রক্ত দেননি
           </label>
           {!neverDonated && (
@@ -202,14 +202,14 @@ export default function AddDonor() {
           </div>
         )}
 
-        {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{error}</p>}
+        {error && <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm font-semibold text-red-700">{error}</p>}
 
         <button
           type="submit"
           disabled={saving}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#b91c1c] py-3 font-bold text-white hover:bg-[#991b1b] disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#be123c] py-3 font-bold text-white hover:bg-[#9f1239] disabled:opacity-50"
         >
-          <HeartHandshake className="h-5 w-5" /> {saving ? "সংরক্ষণ হচ্ছে…" : editId ? "পরিবর্তন সংরক্ষণ করুন" : "ডোনার হিসেবে যুক্ত হোন"}
+          <HeartHandshake className="h-5 w-5" /> {saving ? "সংরক্ষণ হচ্ছে…" : editId ? "পরিবর্তন সংরক্ষণ করুন" : "নতুন ডোনার যুক্ত করুন"}
         </button>
       </form>
     </div>

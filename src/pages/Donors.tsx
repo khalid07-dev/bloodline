@@ -47,26 +47,26 @@ export default function Donors() {
       <p className="mt-1 text-slate-600">
         তালিকাটি সাজানো হয়েছে যিনি সবচেয়ে তাড়াতাড়ি রক্ত দিতে পারবেন তাঁকে আগে রেখে।
         {!loading && donors.length > 0 && (
-          <> মোট <span className="font-bold text-[#b91c1c]">{bn(filtered.length)}</span> জন ডোনার পাওয়া গেছে।</>
+          <> মোট <span className="font-bold text-rose-700">{bn(filtered.length)}</span> জন ডোনার পাওয়া গেছে।</>
         )}
       </p>
 
       {/* Filters */}
-      <div className="mt-6 flex flex-col gap-2 rounded-2xl bg-red-50 p-3 sm:flex-row sm:flex-wrap">
+      <div className="mt-6 flex flex-col gap-2 rounded-2xl border border-rose-100 bg-white p-3 shadow-sm sm:flex-row sm:flex-wrap">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             value={q}
             onChange={(e) => set("q", e.target.value)}
             placeholder="নাম বা ফোন নম্বর দিয়ে খুঁজুন…"
-            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 outline-none focus:border-[#b91c1c]"
+            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 outline-none focus:border-rose-700"
           />
         </div>
-        <select value={blood} onChange={(e) => set("blood", e.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 outline-none focus:border-[#b91c1c]">
+        <select value={blood} onChange={(e) => set("blood", e.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 outline-none focus:border-rose-700">
           <option value="">সব ব্লাড গ্রুপ</option>
           {BLOOD_GROUPS.map((g) => <option key={g} value={g}>{g}</option>)}
         </select>
-        <select value={district} onChange={(e) => set("district", e.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 outline-none focus:border-[#b91c1c]">
+        <select value={district} onChange={(e) => set("district", e.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 outline-none focus:border-rose-700">
           <option value="">সব জেলা</option>
           {DISTRICTS.map((d) => <option key={d} value={d}>{d}</option>)}
         </select>
@@ -75,7 +75,7 @@ export default function Donors() {
             type="checkbox"
             checked={availOnly}
             onChange={(e) => set("available", e.target.checked ? "1" : "")}
-            className="h-4 w-4 accent-green-600"
+            className="h-4 w-4 accent-emerald-600"
           />
           শুধু উপলব্ধ
         </label>
@@ -87,9 +87,9 @@ export default function Donors() {
         ) : filtered.length === 0 ? (
           <EmptyState />
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((d) => (
-              <DonorCard key={d.id} donor={d} onChanged={() => setVersion((v) => v + 1)} />
+          <div className="flex flex-col gap-3">
+            {filtered.map((d, i) => (
+              <DonorCard key={d.id} donor={d} tone={i % 2 === 1} onChanged={() => setVersion((v) => v + 1)} />
             ))}
           </div>
         )}

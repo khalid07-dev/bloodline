@@ -1,118 +1,93 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { Droplets, HeartHandshake, Search, ShieldCheck, Users, Clock } from "lucide-react";
-import { BLOOD_GROUPS, DISTRICTS, fetchDonors, type Donor } from "../lib/donors";
-import { bn, isAvailable } from "../lib/availability";
-import { EmptyState, LoadingState } from "../components/Shared";
+import { Link } from "react-router-dom";
+import { Clock, Droplets, HeartHandshake, LogIn, ShieldCheck, Users } from "lucide-react";
 
 export default function Home() {
-  const [donors, setDonors] = useState<Donor[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [blood, setBlood] = useState("");
-  const [district, setDistrict] = useState("");
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    fetchDonors().then(setDonors).catch(() => setDonors([])).finally(() => setLoading(false));
-  }, []);
-
-  const stats = useMemo(() => {
-    const available = donors.filter((d) => isAvailable(d.last_donation_date)).length;
-    const totalDonations = donors.reduce((s, d) => s + d.donation_count, 0);
-    return { total: donors.length, available, totalDonations };
-  }, [donors]);
-
-  const search = (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = new URLSearchParams();
-    if (blood) q.set("blood", blood);
-    if (district) q.set("district", district);
-    navigate(`/donors?${q.toString()}`);
-  };
-
   return (
     <div>
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-[#fef2f2] to-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 text-center sm:py-20">
-          <span className="inline-flex items-center gap-2 rounded-full bg-red-100 px-4 py-1.5 text-sm font-bold text-[#b91c1c]">
+      {/* Hero — গভীর লাল গ্রেডিয়েন্ট, সাদা লেখা */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-rose-950 via-rose-900 to-red-700 text-white">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 20% 30%, rgba(255,255,255,0.35) 0, transparent 220px), radial-gradient(circle at 85% 70%, rgba(255,255,255,0.25) 0, transparent 260px), radial-gradient(circle at 60% 10%, rgba(255,255,255,0.2) 0, transparent 180px)",
+          }}
+        />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 text-center sm:py-24">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-bold ring-1 ring-white/30 backdrop-blur">
             <Droplets className="h-4 w-4" /> রক্তদান, জীবনদান
           </span>
-          <h1 className="mt-5 text-4xl font-extrabold leading-tight text-slate-900 sm:text-5xl">
-            আপনার এক ব্যাগ রক্ত<br />বাঁচাতে পারে একটি জীবন
+          <h1 className="mt-6 text-4xl font-extrabold leading-tight sm:text-6xl">
+            ব্লাডলাইন
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-slate-600">
-            ব্লাডলাইনে খুঁজুন আপনার গ্রুপের উপলব্ধ রক্তদাতা, অথবা নিজে ডোনার হিসেবে যুক্ত হোন — সহজ, দ্রুত, সম্পূর্ণ বিনামূল্যে।
+          <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-rose-100 sm:text-xl">
+            আপনার এক ব্যাগ রক্ত বাঁচাতে পারে একটি জীবন
           </p>
-
-          {/* Search */}
-          <form onSubmit={search} className="mx-auto mt-8 flex max-w-2xl flex-col gap-2 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-red-100 sm:flex-row">
-            <select value={blood} onChange={(e) => setBlood(e.target.value)} className="flex-1 rounded-xl border border-slate-200 px-3 py-3 text-slate-700 outline-none focus:border-[#b91c1c]">
-              <option value="">সব ব্লাড গ্রুপ</option>
-              {BLOOD_GROUPS.map((g) => <option key={g} value={g}>{g}</option>)}
-            </select>
-            <select value={district} onChange={(e) => setDistrict(e.target.value)} className="flex-1 rounded-xl border border-slate-200 px-3 py-3 text-slate-700 outline-none focus:border-[#b91c1c]">
-              <option value="">সব জেলা</option>
-              {DISTRICTS.map((d) => <option key={d} value={d}>{d}</option>)}
-            </select>
-            <button type="submit" className="flex items-center justify-center gap-2 rounded-xl bg-[#b91c1c] px-6 py-3 font-bold text-white hover:bg-[#991b1b]">
-              <Search className="h-4 w-4" /> ডোনার খুঁজুন
-            </button>
-          </form>
-
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link to="/add" className="flex items-center gap-2 rounded-full bg-[#b91c1c] px-6 py-3 font-bold text-white shadow hover:bg-[#991b1b]">
-              <HeartHandshake className="h-5 w-5" /> ডোনার হিসেবে যুক্ত হোন
+          <p className="mx-auto mt-3 max-w-xl text-rose-200">
+            ব্লাডলাইনের ডোনার তালিকা শুধু অ্যাডমিন পরিচালনা করেন — প্রয়োজনের সময়
+            সঠিক ডোনারকে দ্রুত খুঁজে পাওয়ার সহজ ব্যবস্থা।
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link
+              to="/login"
+              className="flex items-center gap-2 rounded-full bg-white px-7 py-3 font-bold text-rose-800 shadow-lg shadow-rose-950/30 transition hover:bg-rose-50"
+            >
+              <LogIn className="h-5 w-5" /> অ্যাডমিন সাইন ইন
             </Link>
-            <Link to="/available" className="flex items-center gap-2 rounded-full bg-green-600 px-6 py-3 font-bold text-white shadow hover:bg-green-700">
-              <Clock className="h-5 w-5" /> এখন উপলব্ধ ডোনার দেখুন
+            <Link
+              to="/about"
+              className="flex items-center gap-2 rounded-full px-7 py-3 font-bold text-white ring-1 ring-white/50 transition hover:bg-white/10"
+            >
+              <HeartHandshake className="h-5 w-5" /> আমাদের সম্পর্কে
             </Link>
           </div>
         </div>
+        <div className="relative h-2 bg-gradient-to-r from-amber-400 via-rose-300 to-emerald-400 opacity-80" />
       </section>
 
-      {/* Stats */}
-      <section className="mx-auto max-w-6xl px-4 py-10">
-        {loading ? (
-          <LoadingState />
-        ) : donors.length === 0 ? (
-          <EmptyState />
-        ) : (
-          <div className="grid grid-cols-3 gap-3 sm:gap-6">
-            <div className="rounded-2xl bg-red-50 p-4 text-center sm:p-6">
-              <Users className="mx-auto h-7 w-7 text-[#b91c1c]" />
-              <p className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-4xl">{bn(stats.total)}</p>
-              <p className="text-sm text-slate-600">মোট ডোনার</p>
-            </div>
-            <div className="rounded-2xl bg-green-50 p-4 text-center sm:p-6">
-              <ShieldCheck className="mx-auto h-7 w-7 text-green-600" />
-              <p className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-4xl">{bn(stats.available)}</p>
-              <p className="text-sm text-slate-600">এখন উপলব্ধ</p>
-            </div>
-            <div className="rounded-2xl bg-red-50 p-4 text-center sm:p-6">
-              <Droplets className="mx-auto h-7 w-7 text-[#b91c1c]" />
-              <p className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-4xl">{bn(stats.totalDonations)}</p>
-              <p className="text-sm text-slate-600">মোট রক্তদান</p>
-            </div>
-          </div>
-        )}
-      </section>
-
-      {/* How it works */}
-      <section className="mx-auto max-w-6xl px-4 pb-14">
+      {/* কীভাবে কাজ করে — অ্যাডমিনের কাজের ধাপ */}
+      <section className="mx-auto max-w-6xl px-4 py-14">
         <h2 className="text-center text-2xl font-extrabold text-slate-900 sm:text-3xl">কীভাবে কাজ করে?</h2>
+        <p className="mx-auto mt-2 max-w-xl text-center text-slate-600">
+          পুরো তালিকা অ্যাডমিনের হাতে — ডোনার যুক্ত করা, খোঁজা আর যোগাযোগ করা সব এক জায়গায়।
+        </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {[
-            { n: "১", t: "ডোনার খুঁজুন", d: "ব্লাড গ্রুপ ও জেলা দিয়ে খুঁজুন — সবুজ চিহ্ন মানেই এখন রক্ত দিতে পারবেন।" },
-            { n: "২", t: "সরাসরি যোগাযোগ করুন", d: "ডোনারের ফোন নম্বরে কল করুন — কোনো মধ্যস্থতাকারী নেই, কোনো ফি নেই।" },
-            { n: "৩", t: "নিজেও ডোনার হোন", d: "ফরমটি পূরণ করুন — ১২০ দিন পর পর রক্ত দিলে সুস্থ থাকবেন, জীবনও বাঁচবে।" },
+            { n: "১", t: "অ্যাডমিন সাইন ইন করুন", d: "ইউজার আইডি ও পাসওয়ার্ড দিয়ে সাইন ইন করলেই ডোনার তালিকা খুলবে।" },
+            { n: "২", t: "ডোনার যুক্ত করুন", d: "নাম, ফোন, ব্লাড গ্রুপ ও শেষ দানের তারিখ দিয়ে নতুন ডোনার রেজিস্ট্রেশন করুন।" },
+            { n: "৩", t: "প্রয়োজনে খুঁজে কল করুন", d: "তালিকায় দেখা যায় কে এখন রক্ত দিতে পারবেন আর কার আর কতদিন বাকি — সরাসরি কল করুন।" },
           ].map((s) => (
-            <div key={s.n} className="rounded-2xl border border-slate-200 p-6 text-center shadow-sm">
-              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#b91c1c] text-xl font-extrabold text-white">{s.n}</span>
+            <div key={s.n} className="rounded-2xl border border-rose-100 bg-white p-6 text-center shadow-sm transition hover:shadow-md">
+              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-rose-800 to-red-600 text-xl font-extrabold text-white shadow">
+                {s.n}
+              </span>
               <h3 className="mt-3 text-lg font-bold text-slate-900">{s.t}</h3>
-              <p className="mt-1 text-sm text-slate-600">{s.d}</p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">{s.d}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* যোগ্যতা */}
+      <section className="mx-auto max-w-6xl px-4 pb-16">
+        <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-rose-100 sm:p-8">
+          <h2 className="text-center text-2xl font-extrabold text-slate-900">কে রক্ত দিতে পারবেন?</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            {[
+              { icon: Users, t: "বয়স ১৮–৬০ বছর", d: "সুস্থ প্রাপ্তবয়স্ক যে কেউ দিতে পারেন।" },
+              { icon: Clock, t: "১২০ দিনের ব্যবধান", d: "শেষ দানের ১২০ দিন পর আবার দেওয়া যায়।" },
+              { icon: ShieldCheck, t: "সুস্থ থাকতে হবে", d: "জ্বর, সংক্রমণ বা বড় অসুখ থাকলে দেওয়া যাবে না।" },
+            ].map((c) => (
+              <div key={c.t} className="rounded-2xl bg-rose-50/70 p-5 text-center">
+                <c.icon className="mx-auto h-8 w-8 text-rose-700" />
+                <p className="mt-2 font-bold text-slate-900">{c.t}</p>
+                <p className="mt-1 text-sm text-slate-600">{c.d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5 text-center text-sm text-slate-500">
+            রক্ত দেওয়ার আগে হাসপাতাল/ব্লাড ব্যাংক স্বাস্থ্য পরীক্ষা করে নেবে — তাদের সিদ্ধান্তই চূড়ান্ত।
+          </p>
         </div>
       </section>
     </div>

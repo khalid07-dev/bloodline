@@ -54,6 +54,13 @@ export function formatDateBn(dateStr: string | null | undefined): string {
   return bn(`${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`);
 }
 
+/** Date অবজেক্ট থেকে সরাসরি বাংলা তারিখ — toISOString() ব্যবহার করবেন না,
+    কারণ UTC-তে বদলালে ঢাকার সময়ে আগের দিন দেখাতে পারে। */
+export function formatDateObj(d: Date | null | undefined): string {
+  if (!d) return "—";
+  return bn(`${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`);
+}
+
 export function availabilityLabel(lastDonationDate: string | null | undefined): string {
   const left = daysLeft(lastDonationDate);
   if (left <= 0) return "এখন রক্ত দিতে পারবেন";

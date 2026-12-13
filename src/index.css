@@ -2,16 +2,16 @@
 @theme {
   --font-sans: "Noto Serif Bengali", "Tiro Bangla", Georgia, serif;
   --font-display: "Noto Serif Bengali", "Tiro Bangla", Georgia, serif;
-  --color-blood: #b91c1c;
-  --color-blood-bright: #dc2626;
-  --color-blood-dark: #7f1d1d;
-  --color-blood-soft: #fef2f2;
+  --color-blood: #be123c;
+  --color-blood-bright: #e11d48;
+  --color-blood-dark: #881337;
+  --color-blood-soft: #fff1f2;
   --color-leaf: #15803d;
 }
 html { scroll-behavior: smooth; }
 html, body { overflow-x: clip; }
-body { @apply font-sans text-slate-800 bg-white; }
+body { @apply font-sans text-slate-800 bg-[#fff7f7]; }
 h1, h2, h3 { font-family: var(--font-display); }
-::selection { background: #b91c1c; color: #fff; }
+::selection { background: #be123c; color: #fff; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: #fecaca; border-radius: 8px; }
+::-webkit-scrollbar-thumb { background: #fda4af; border-radius: 8px; }
