@@ -5,8 +5,9 @@ import { availabilityLabel, bn, isAvailable } from "../lib/availability";
 import DonorPhoto from "./DonorPhoto";
 
 /**
- * চিকন তালিকার এক সারি — ছবি, নাম + ফোন, মোট দান, ঠিকানা;
- * ডানে ব্লাড-গ্রুপ ব্যাজ, স্ট্যাটাস পিল, "কল করুন" বোতাম।
+ * চিকন তালিকার এক সারি — ছবি, তার পাশে দুই কলাম:
+ * বামে নাম (উপরে) + ফোন (নিচে), ডানে মোট দান (উপরে) + ঠিকানা (নিচে);
+ * আরও ডানে ব্লাড-গ্রুপ ব্যাজ, স্ট্যাটাস পিল, "কল করুন" বোতাম।
  * নামে ক্লিক করলে ডোনারের প্রোফাইল খোলে। শেষ দান / পরের দান /
  * "আজ রক্ত দিয়েছেন" / সম্পাদনা / মুছুন — এগুলো এখন প্রোফাইলে।
  */
@@ -23,32 +24,37 @@ export default function DonorCard({ donor, tone }: { donor: Donor; tone?: boolea
         {/* গোল ছবি — আসল ফটো, না থাকলে নামের অক্ষর */}
         <DonorPhoto name={donor.name} photoUrl={donor.photo_url} sizeClass="h-14 w-14" textClass="text-lg" />
 
-        {/* নাম + ফোন / মোট দান / ঠিকানা */}
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+        {/* মাঝে দুই কলাম: বামে নাম + ফোন, ডানে মোট দান + ঠিকানা */}
+        <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-6">
+          {/* বাম কলাম: নাম (উপরে), ফোন (নিচে) */}
+          <div className="min-w-0 flex-1">
             <Link
               to={`/donors/${donor.id}`}
-              className="truncate text-base font-extrabold text-slate-900 hover:text-rose-700 hover:underline sm:text-lg"
+              className="block truncate text-base font-extrabold text-slate-900 hover:text-rose-700 hover:underline sm:text-lg"
             >
               {donor.name}
             </Link>
             <a
               href={`tel:${donor.phone}`}
-              className="flex items-center gap-1 text-sm font-bold text-slate-800 hover:text-rose-700"
+              className="mt-0.5 flex items-center gap-1 text-sm font-bold text-slate-800 hover:text-rose-700"
             >
               <Phone className="h-3.5 w-3.5 shrink-0 text-rose-600" /> {bn(donor.phone)}
             </a>
           </div>
-          <p className="mt-0.5 flex items-center gap-1.5 text-sm text-slate-600">
-            <Droplets className="h-3.5 w-3.5 shrink-0 text-rose-500" />
-            মোট {bn(donor.donation_count)} বার দান করেছেন
-          </p>
-          {donor.district && (
-            <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-500">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" /> {donor.district}
-              {donor.address ? `, ${donor.address}` : ""}
+
+          {/* ডান কলাম: মোট দান (উপরে), ঠিকানা (নিচে) */}
+          <div className="min-w-0 shrink-0">
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-slate-700">
+              <Droplets className="h-3.5 w-3.5 shrink-0 text-rose-500" />
+              মোট {bn(donor.donation_count)} বার
             </p>
-          )}
+            {donor.district && (
+              <p className="mt-0.5 flex max-w-[7rem] items-center gap-1.5 truncate text-xs text-slate-500 sm:max-w-[12rem]">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" /> {donor.district}
+                {donor.address ? `, ${donor.address}` : ""}
+              </p>
+            )}
+          </div>
         </div>
 
         {/* ডানে: ব্লাড গ্রুপ + স্ট্যাটাস + কল করুন */}
