@@ -43,8 +43,8 @@ function DetailRow({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl bg-rose-50/70 px-4 py-3">
-      <span className="mt-0.5 text-rose-600">{icon}</span>
+    <div className="flex items-start gap-3 rounded-xl bg-pine-50/70 px-4 py-3">
+      <span className="mt-0.5 text-pine-600">{icon}</span>
       <div className="min-w-0">
         <p className="text-xs font-bold uppercase tracking-wide text-slate-400">{label}</p>
         <div className="mt-0.5 font-semibold text-slate-800">{children}</div>
@@ -81,7 +81,7 @@ export default function DonorProfile() {
         <p className="mt-1 text-slate-500">এই ডোনারের তথ্য মুছে ফেলা হয়ে থাকতে পারে।</p>
         <Link
           to="/donors"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#be123c] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#9f1239]"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-pine-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-pine-800"
         >
           <ArrowLeft className="h-4 w-4" /> সব ডোনার দেখুন
         </Link>
@@ -125,13 +125,13 @@ export default function DonorProfile() {
     <div className="mx-auto max-w-3xl px-4 py-8">
       <Link
         to="/donors"
-        className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-500 hover:text-rose-700"
+        className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-500 hover:text-pine-700"
       >
         <ArrowLeft className="h-4 w-4" /> সব ডোনার
       </Link>
 
       {/* পরিচয় — বড় গোল ছবি, নাম, ব্যাজ */}
-      <div className="mt-4 rounded-2xl border border-rose-100 bg-white p-6 text-center shadow-sm sm:p-8">
+      <div className="mt-4 rounded-2xl border border-pine-100 bg-white p-6 text-center shadow-sm sm:p-8">
         <div className="flex justify-center">
           <DonorPhoto name={donor.name} photoUrl={donor.photo_url} sizeClass="h-32 w-32" textClass="text-4xl" />
         </div>
@@ -159,9 +159,9 @@ export default function DonorProfile() {
       </div>
 
       {/* বিস্তারিত তথ্য */}
-      <div className="mt-4 grid gap-3 rounded-2xl border border-rose-100 bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-6">
+      <div className="mt-4 grid gap-3 rounded-2xl border border-pine-100 bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-6">
         <DetailRow icon={<Phone className="h-5 w-5" />} label="মোবাইল নম্বর">
-          <a href={`tel:${donor.phone}`} className="text-rose-700 hover:underline">
+          <a href={`tel:${donor.phone}`} className="text-pine-700 hover:underline">
             {bn(donor.phone)}
           </a>
           <a
@@ -173,7 +173,7 @@ export default function DonorProfile() {
         </DetailRow>
         {donor.alt_phone && (
           <DetailRow icon={<Phone className="h-5 w-5" />} label="বিকল্প মোবাইল নম্বর">
-            <a href={`tel:${donor.alt_phone}`} className="text-rose-700 hover:underline">
+            <a href={`tel:${donor.alt_phone}`} className="text-pine-700 hover:underline">
               {bn(donor.alt_phone)}
             </a>
             <a
@@ -229,7 +229,7 @@ export default function DonorProfile() {
           onClick={handleDelete}
           disabled={busy}
           className={`flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-bold disabled:opacity-50 ${
-            confirmDelete ? "bg-red-700 text-white" : "bg-rose-50 text-red-700 hover:bg-rose-100"
+            confirmDelete ? "bg-red-700 text-white" : "bg-red-50 text-red-700 hover:bg-red-100"
           }`}
         >
           <Trash2 className="h-4 w-4" /> {confirmDelete ? "নিশ্চিত মুছুন?" : "মুছুন"}

@@ -24,7 +24,7 @@ export default function DonorPhoto({
   if (!photoUrl || failed) {
     return (
       <span
-        className={`flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-rose-800 to-red-600 font-bold text-white shadow ring-1 ring-rose-300 ${sizeClass} ${textClass}`}
+        className={`flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pine-700 to-teal-600 font-bold text-white shadow ring-1 ring-amber-300 ${sizeClass} ${textClass}`}
       >
         {initials(name)}
       </span>
@@ -36,7 +36,7 @@ export default function DonorPhoto({
       alt={name}
       loading="lazy"
       onError={() => setFailed(true)}
-      className={`shrink-0 rounded-full object-cover ring-1 ring-rose-200 ${sizeClass}`}
+      className={`shrink-0 rounded-full object-cover ring-1 ring-pine-200 ${sizeClass}`}
     />
   );
 }

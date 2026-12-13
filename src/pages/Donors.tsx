@@ -50,17 +50,17 @@ export default function Donors() {
       {/* শিরোনাম — রেফারেন্স ছবির মতো */}
       <div className="text-center">
         <div className="flex items-center justify-center gap-3">
-          <span className="hidden h-px flex-1 bg-rose-300 sm:block" />
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-rose-700 to-red-600 text-white shadow-md">
+          <span className="hidden h-px flex-1 bg-amber-400 sm:block" />
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#dc2626] to-[#b91c1c] text-white shadow-md">
             <Droplets className="h-6 w-6" fill="currentColor" />
           </span>
           <h1 className="text-3xl font-extrabold sm:text-4xl">
             <span className="text-[#dc2626]">রক্তদাতা</span> <span className="text-slate-900">তালিকা</span>
           </h1>
-          <span className="hidden h-px flex-1 bg-rose-300 sm:block" />
+          <span className="hidden h-px flex-1 bg-amber-400 sm:block" />
         </div>
         {!loading && donors.length > 0 && (
-          <p className="mt-3 inline-block rounded-full bg-rose-100 px-4 py-1.5 text-sm font-bold text-rose-800">
+          <p className="mt-3 inline-block rounded-full bg-pine-100 px-4 py-1.5 text-sm font-bold text-pine-800">
             মোট {bn(donors.length)} জন • {bn(availableCount)} জন Available
           </p>
         )}
@@ -70,21 +70,21 @@ export default function Donors() {
       </div>
 
       {/* Filters */}
-      <div className="mt-6 flex flex-col gap-2 rounded-2xl border border-rose-100 bg-white p-3 shadow-sm sm:flex-row sm:flex-wrap">
+      <div className="mt-6 flex flex-col gap-2 rounded-2xl border border-pine-100 bg-white p-3 shadow-sm sm:flex-row sm:flex-wrap">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             value={q}
             onChange={(e) => set("q", e.target.value)}
             placeholder="নাম বা ফোন নম্বর দিয়ে খুঁজুন…"
-            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 outline-none focus:border-rose-700"
+            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 outline-none focus:border-pine-700"
           />
         </div>
-        <select value={blood} onChange={(e) => set("blood", e.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 outline-none focus:border-rose-700">
+        <select value={blood} onChange={(e) => set("blood", e.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 outline-none focus:border-pine-700">
           <option value="">সব ব্লাড গ্রুপ</option>
           {BLOOD_GROUPS.map((g) => <option key={g} value={g}>{g}</option>)}
         </select>
-        <select value={district} onChange={(e) => set("district", e.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 outline-none focus:border-rose-700">
+        <select value={district} onChange={(e) => set("district", e.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 outline-none focus:border-pine-700">
           <option value="">সব জেলা</option>
           {DISTRICTS.map((d) => <option key={d} value={d}>{d}</option>)}
         </select>
@@ -114,8 +114,8 @@ export default function Donors() {
       </div>
 
       {!loading && filtered.length > 0 && (
-        <div className="mt-8 flex flex-col items-center gap-3 rounded-2xl border border-rose-100 bg-white px-5 py-4 text-center shadow-sm sm:flex-row sm:justify-center">
-          <span className="rounded-full bg-[#dc2626] px-4 py-1.5 text-sm font-bold text-white">স্ট্যাটাস:</span>
+        <div className="mt-8 flex flex-col items-center gap-3 rounded-2xl border border-pine-100 bg-white px-5 py-4 text-center shadow-sm sm:flex-row sm:justify-center">
+          <span className="rounded-full bg-pine-700 px-4 py-1.5 text-sm font-bold text-white">স্ট্যাটাস:</span>
           <span className="flex items-center gap-1.5 rounded-full bg-[#dcfce7] px-3.5 py-1.5 text-sm font-bold text-[#15803d]">
             <CheckCircle2 className="h-4 w-4" /> Available
           </span>

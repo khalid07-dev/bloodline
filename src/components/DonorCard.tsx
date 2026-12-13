@@ -16,8 +16,8 @@ export default function DonorCard({ donor, tone }: { donor: Donor; tone?: boolea
 
   return (
     <article
-      className={`rounded-2xl border shadow-sm transition hover:shadow-md hover:shadow-rose-200/60 ${
-        tone ? "border-rose-100 bg-rose-50/60" : "border-rose-100 bg-white"
+      className={`rounded-2xl border shadow-sm transition hover:shadow-md hover:shadow-emerald-200/60 ${
+        tone ? "border-pine-100 bg-pine-50/60" : "border-pine-100 bg-white"
       } ${available ? "ring-1 ring-emerald-100" : ""}`}
     >
       <div className="flex items-center gap-3 p-3 sm:gap-4 sm:p-4">
@@ -30,22 +30,22 @@ export default function DonorCard({ donor, tone }: { donor: Donor; tone?: boolea
           <div className="min-w-0 flex-1">
             <Link
               to={`/donors/${donor.id}`}
-              className="block truncate text-base font-extrabold text-slate-900 hover:text-rose-700 hover:underline sm:text-lg"
+              className="block truncate text-base font-extrabold text-slate-900 hover:text-pine-700 hover:underline sm:text-lg"
             >
               {donor.name}
             </Link>
             <a
               href={`tel:${donor.phone}`}
-              className="mt-0.5 flex items-center gap-1 text-sm font-bold text-slate-800 hover:text-rose-700"
+              className="mt-0.5 flex items-center gap-1 text-sm font-bold text-slate-800 hover:text-pine-700"
             >
-              <Phone className="h-3.5 w-3.5 shrink-0 text-rose-600" /> {bn(donor.phone)}
+              <Phone className="h-3.5 w-3.5 shrink-0 text-pine-600" /> {bn(donor.phone)}
             </a>
           </div>
 
           {/* ডান কলাম: মোট দান (উপরে), ঠিকানা (নিচে) */}
           <div className="min-w-0 shrink-0">
             <p className="flex items-center gap-1.5 text-sm font-semibold text-slate-700">
-              <Droplets className="h-3.5 w-3.5 shrink-0 text-rose-500" />
+              <Droplets className="h-3.5 w-3.5 shrink-0 text-pine-600" />
               মোট {bn(donor.donation_count)} বার
             </p>
             {donor.district && (

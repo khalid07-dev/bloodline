@@ -29,16 +29,16 @@ export default function Layout() {
 
   const linkCls = ({ isActive }: { isActive: boolean }) =>
     `rounded-full px-3 py-1.5 text-sm transition ${
-      isActive ? "bg-white font-semibold text-rose-800" : "text-rose-100 hover:bg-white/15 hover:text-white"
+      isActive ? "bg-white font-semibold text-pine-800" : "text-emerald-100 hover:bg-white/15 hover:text-white"
     }`;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#fff7f7]">
-      <header className="sticky top-0 z-40 bg-gradient-to-r from-rose-900 via-[#9f1239] to-red-700 text-white shadow-lg shadow-rose-900/20">
+    <div className="flex min-h-screen flex-col bg-cream">
+      <header className="sticky top-0 z-40 bg-gradient-to-r from-pine-900 via-pine-800 to-pine-700 text-white shadow-lg shadow-pine-950/30 border-b-2 border-amber-400">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex h-16 items-center justify-between">
             <Link to="/" className="flex items-center gap-2 text-xl font-bold">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-rose-800 shadow">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-pine-800 shadow">
                 <Droplets className="h-5 w-5" />
               </span>
               ব্লাডলাইন
@@ -60,7 +60,7 @@ export default function Layout() {
               ) : (
                 <NavLink
                   to="/login"
-                  className="ml-1 flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-rose-800 shadow"
+                  className="ml-1 flex items-center gap-1 rounded-full bg-amber-400 px-3 py-1.5 text-sm font-semibold text-pine-950 shadow hover:bg-amber-300"
                 >
                   <LogIn className="h-4 w-4" /> সাইন ইন
                 </NavLink>
@@ -85,7 +85,7 @@ export default function Layout() {
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
                   `rounded-lg px-3 py-2 text-sm ${
-                    isActive ? "bg-white font-semibold text-rose-800" : "text-rose-100 hover:bg-white/15"
+                    isActive ? "bg-white font-semibold text-pine-800" : "text-emerald-100 hover:bg-white/15"
                   }`
                 }
               >
@@ -95,7 +95,7 @@ export default function Layout() {
             {userEmail ? (
               <button
                 onClick={() => { setOpen(false); handleSignOut(); }}
-                className="flex items-center gap-1 rounded-lg px-3 py-2 text-left text-sm text-rose-100 hover:bg-white/15"
+                className="flex items-center gap-1 rounded-lg px-3 py-2 text-left text-sm text-emerald-100 hover:bg-white/15"
               >
                 <LogOut className="h-4 w-4" /> লগআউট (অ্যাডমিন)
               </button>
@@ -103,7 +103,7 @@ export default function Layout() {
               <NavLink
                 to="/login"
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-1 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-rose-800"
+                className="flex items-center gap-1 rounded-lg bg-amber-400 px-3 py-2 text-sm font-semibold text-pine-950 hover:bg-amber-300"
               >
                 <LogIn className="h-4 w-4" /> সাইন ইন
               </NavLink>
@@ -116,10 +116,10 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="bg-rose-950 text-white">
+      <footer className="bg-pine-950 text-white border-t-2 border-amber-400/70">
         <div className="mx-auto max-w-6xl px-4 py-8 text-center text-sm">
           <p className="flex items-center justify-center gap-2 text-base font-bold">
-            <Droplets className="h-5 w-5" /> ব্লাডলাইন — রক্তদান, জীবনদান
+            <Droplets className="h-5 w-5 text-amber-400" /> ব্লাডলাইন — রক্তদান, জীবনদান
           </p>
           <p className="mt-2 opacity-80">
             এই সাইটটি শুধু অ্যাডমিন ব্যবহার করেন। ডোনারদের তথ্য অ্যাডমিন যুক্ত করেন ও দেখাশোনা করেন।

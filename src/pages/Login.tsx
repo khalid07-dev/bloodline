@@ -68,21 +68,21 @@ export default function Login() {
   if (userEmail) {
     return (
       <div className="mx-auto max-w-md px-4 py-12">
-        <div className="rounded-2xl border border-rose-100 bg-white p-6 shadow-sm">
+        <div className="rounded-2xl border border-pine-100 bg-white p-6 shadow-sm">
           <h1 className="text-2xl font-extrabold text-slate-900">অ্যাডমিন সাইন ইন করা আছে</h1>
           <p className="mt-1 text-sm text-slate-600">
-            ইউজার আইডি: <b className="text-rose-700">admin</b>
+            ইউজার আইডি: <b className="text-pine-700">admin</b>
           </p>
           <Link
             to="/donors"
-            className="mt-4 block rounded-xl bg-rose-700 py-3 text-center font-bold text-white hover:bg-rose-800"
+            className="mt-4 block rounded-xl bg-pine-700 py-3 text-center font-bold text-white hover:bg-pine-800"
           >
             সব ডোনার দেখুন
           </Link>
 
-          <form onSubmit={submitChangePassword} className="mt-6 border-t border-rose-100 pt-5">
+          <form onSubmit={submitChangePassword} className="mt-6 border-t border-pine-100 pt-5">
             <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-              <KeyRound className="h-5 w-5 text-rose-700" /> পাসওয়ার্ড বদলান
+              <KeyRound className="h-5 w-5 text-pine-700" /> পাসওয়ার্ড বদলান
             </h2>
             <label className="mt-4 block text-sm font-bold text-slate-700">নতুন পাসওয়ার্ড</label>
             <input
@@ -90,7 +90,7 @@ export default function Login() {
               value={newPass}
               onChange={(e) => setNewPass(e.target.value)}
               placeholder="কমপক্ষে ৬ অক্ষর"
-              className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-rose-700"
+              className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-pine-700"
             />
             <label className="mt-3 block text-sm font-bold text-slate-700">নতুন পাসওয়ার্ড আবার দিন</label>
             <input
@@ -98,7 +98,7 @@ export default function Login() {
               value={confirmPass}
               onChange={(e) => setConfirmPass(e.target.value)}
               placeholder="••••••••"
-              className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-rose-700"
+              className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-pine-700"
             />
             {passErr && <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{passErr}</p>}
             {passMsg && <p className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700">{passMsg}</p>}
@@ -125,9 +125,9 @@ export default function Login() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-12">
-      <form onSubmit={submit} className="rounded-2xl border border-rose-100 bg-white p-6 shadow-sm">
+      <form onSubmit={submit} className="rounded-2xl border border-pine-100 bg-white p-6 shadow-sm">
         <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900">
-          <LogIn className="h-6 w-6 text-rose-700" /> অ্যাডমিন সাইন ইন
+          <LogIn className="h-6 w-6 text-pine-700" /> অ্যাডমিন সাইন ইন
         </h1>
         <p className="mt-1 text-sm text-slate-600">
           এই সাইট শুধু অ্যাডমিন ব্যবহার করেন। ইউজার আইডি ও পাসওয়ার্ড দিয়ে সাইন ইন করুন।
@@ -139,7 +139,7 @@ export default function Login() {
           onChange={(e) => setUserId(e.target.value)}
           placeholder="admin"
           autoComplete="username"
-          className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-rose-700"
+          className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-pine-700"
         />
         <label className="mt-4 block text-sm font-bold text-slate-700">পাসওয়ার্ড</label>
         <input
@@ -148,13 +148,13 @@ export default function Login() {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="••••••••"
           autoComplete="current-password"
-          className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-rose-700"
+          className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-pine-700"
         />
         {error && <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{error}</p>}
         <button
           type="submit"
           disabled={busy}
-          className="mt-5 w-full rounded-xl bg-gradient-to-r from-rose-800 to-red-600 py-3 font-bold text-white shadow hover:from-rose-900 hover:to-red-700 disabled:opacity-50"
+          className="mt-5 w-full rounded-xl bg-gradient-to-r from-pine-700 to-teal-600 py-3 font-bold text-white shadow hover:from-pine-800 hover:to-teal-700 disabled:opacity-50"
         >
           {busy ? "সাইন ইন হচ্ছে…" : "সাইন ইন"}
         </button>

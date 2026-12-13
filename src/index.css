@@ -2,16 +2,35 @@
 @theme {
   --font-sans: "Noto Serif Bengali", "Tiro Bangla", Georgia, serif;
   --font-display: "Noto Serif Bengali", "Tiro Bangla", Georgia, serif;
-  --color-blood: #be123c;
-  --color-blood-bright: #e11d48;
-  --color-blood-dark: #881337;
-  --color-blood-soft: #fff1f2;
+  /* রাজশাহী সবুজ (Green City) — প্রাইমারি */
+  --color-pine-50: #eaf7f0;
+  --color-pine-100: #d5efe1;
+  --color-pine-200: #a9dfc5;
+  --color-pine-300: #6fc7a3;
+  --color-pine-400: #35a97f;
+  --color-pine-500: #1a8b64;
+  --color-pine-600: #0f7050;
+  --color-pine-700: #0b6b4a;
+  --color-pine-800: #08543a;
+  --color-pine-900: #06402d;
+  --color-pine-950: #03241a;
+  /* রাজশাহী আম (mango gold) — অ্যাকসেন্ট */
+  --color-mango-300: #fcd34d;
+  --color-mango-400: #fbbf24;
+  --color-mango-500: #f59e0b;
+  --color-mango-600: #d97706;
+  /* উষ্ণ ক্রিম পটভূমি */
+  --color-cream: #fdf9f0;
+  /* রক্ত — শুধু রক্ত-সংক্রান্ত জায়গায় (লোগো, ব্লাড-গ্রুপ পিল, হিরো CTA) */
+  --color-blood: #dc2626;
+  --color-blood-dark: #b91c1c;
+  --color-blood-soft: #fef2f2;
   --color-leaf: #15803d;
 }
 html { scroll-behavior: smooth; }
 html, body { overflow-x: clip; }
-body { @apply font-sans text-slate-800 bg-[#fff7f7]; }
+body { @apply font-sans text-slate-800 bg-cream; }
 h1, h2, h3 { font-family: var(--font-display); }
-::selection { background: #be123c; color: #fff; }
+::selection { background: #0b6b4a; color: #fff; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: #fda4af; border-radius: 8px; }
+::-webkit-scrollbar-thumb { background: #a9dfc5; border-radius: 8px; }

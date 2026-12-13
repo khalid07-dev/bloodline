@@ -17,7 +17,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   if (loading) {
     return (
       <div className="flex items-center justify-center gap-2 py-16 text-slate-500">
-        <span className="h-6 w-6 animate-spin rounded-full border-2 border-rose-200 border-t-rose-700" />
+        <span className="h-6 w-6 animate-spin rounded-full border-2 border-pine-200 border-t-pine-700" />
         লোড হচ্ছে…
       </div>
     );
@@ -32,7 +32,7 @@ export default function App() {
       <Suspense
         fallback={
           <div className="flex min-h-screen items-center justify-center gap-2 text-slate-500">
-            <span className="h-6 w-6 animate-spin rounded-full border-2 border-rose-200 border-t-rose-700" />
+            <span className="h-6 w-6 animate-spin rounded-full border-2 border-pine-200 border-t-pine-700" />
             লোড হচ্ছে…
           </div>
         }
