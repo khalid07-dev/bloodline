@@ -4,12 +4,11 @@ import { LogIn, ShieldAlert } from "lucide-react";
 import { useAuth } from "../lib/auth";
 
 export default function Login() {
-  const { configured, userEmail, loading, signIn, signInWithGoogle, signOut } = useAuth();
+  const { configured, userEmail, loading, signIn, signOut } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [googleBusy, setGoogleBusy] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -55,31 +54,7 @@ export default function Login() {
         <p className="mt-1 text-sm text-slate-600">
           সাইন ইন করলে ডোনার সম্পাদনা, মুছে ফেলা ও “আজ রক্ত দিয়েছেন” চিহ্নিত করা যাবে।
         </p>
-        <button
-          type="button"
-          disabled={googleBusy}
-          onClick={() => {
-            setError("");
-            setGoogleBusy(true);
-            void signInWithGoogle().then((err) => {
-              setGoogleBusy(false);
-              if (err) setError(err);
-            });
-          }}
-          className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white py-3 font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-        >
-          <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.1h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.2-2.1 3.7-5.1 3.7-8.6z" />
-            <path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z" />
-            <path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.9z" />
-            <path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.9c.9-2.9 3.6-5 6.8-5z" />
-          </svg>
-          {googleBusy ? "Google-এ যাওয়া হচ্ছে…" : "Google (জিমেইল) দিয়ে সাইন ইন"}
-        </button>
-        <div className="my-5 flex items-center gap-3 text-xs font-semibold text-slate-400">
-          <span className="h-px flex-1 bg-slate-200" /> অথবা ইমেইল-পাসওয়ার্ড দিয়ে <span className="h-px flex-1 bg-slate-200" />
-        </div>
-        <label className="block text-sm font-bold text-slate-700">ইমেইল</label>
+        <label className="mt-5 block text-sm font-bold text-slate-700">ইমেইল</label>
         <input
           type="email"
           value={email}
