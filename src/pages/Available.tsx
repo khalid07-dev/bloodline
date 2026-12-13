@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle2, Phone } from "lucide-react";
-import { fetchDonors, sortAvailableOldestFirst, sortByDaysLeft, type Donor } from "../lib/donors";
+import { fetchDonors, sortByDaysLeft, type Donor } from "../lib/donors";
 import { bn, isAvailable } from "../lib/availability";
 import DonorCard from "../components/DonorCard";
 import { EmptyState, LoadingState } from "../components/Shared";
@@ -17,10 +17,7 @@ export default function Available() {
   }, [version]);
 
   const available = useMemo(
-    () =>
-      sortByDaysLeft(
-        sortAvailableOldestFirst(donors.filter((d) => isAvailable(d.last_donation_date)))
-      ),
+    () => sortByDaysLeft(donors.filter((d) => isAvailable(d.last_donation_date))),
     [donors]
   );
 

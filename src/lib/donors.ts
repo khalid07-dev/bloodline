@@ -148,18 +148,25 @@ export async function markDonatedToday(donor: Donor): Promise<Donor> {
   });
 }
 
+/** একটাই সাজানোর নিয়ম, দুই পেজেই একই — days_left আগে, তারপর সবচেয়ে
+    পুরনো শেষ দান, কখনো না দিলে সবার আগে, শেষে নাম অনুযায়ী। */
 export function sortByDaysLeft(donors: Donor[]): Donor[] {
-  return [...donors].sort((a, b) => daysLeft(a.last_donation_date) - daysLeft(b.last_donation_date));
-}
-
-export function sortAvailableOldestFirst(donors: Donor[]): Donor[] {
   return [...donors].sort((a, b) => {
-    const da = a.last_donation_date ?? "";
-    const db = b.last_donation_date ?? "";
-    if (!da && !db) return 0;
-    if (!da) return -1; // কখনো দেননি — সবার আগে
-    if (!db) return 1;
-    return da.localeCompare(db);
+    const dl = daysLeft(a.last_donation_date) - daysLeft(b.last_donation_date);
+    if (dl !== 0) return dl;
+    const da = a.last_donation_date;
+    const db = b.last_donation_date;
+    if (!da && !db) {
+      // দুজনেই কখনো দেননি — নামে যাওয়া যাক
+    } else if (!da) {
+      return -1; // কখনো দেননি — সবার আগে
+    } else if (!db) {
+      return 1;
+    } else {
+      const byDate = da.localeCompare(db); // YYYY-MM-DD — সবচেয়ে পুরনো আগে
+      if (byDate !== 0) return byDate;
+    }
+    return a.name.localeCompare(b.name, "bn");
   });
 }
 
