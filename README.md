@@ -39,7 +39,7 @@ npm run build      # প্রোডাকশন বিল্ড (tsc + vite)
 4. `.env.example` দেখে `.env` ফাইল বানান:
 
 ```env
-VITE_SUPABASE_URL=https://YOUR_BLOODLINE_PROJECT_REF.supabase.co
+VITE_SUPABASE_URL=https://hpfatulgyytuplsshvin.supabase.co
 VITE_SUPABASE_ANON_KEY=PASTE_YOUR_ANON_KEY_HERE
 ```
 
