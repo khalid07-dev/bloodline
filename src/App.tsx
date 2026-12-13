@@ -5,6 +5,7 @@ import Layout from "./components/Layout";
 
 const Home = lazy(() => import("./pages/Home"));
 const Donors = lazy(() => import("./pages/Donors"));
+const DonorProfile = lazy(() => import("./pages/DonorProfile"));
 const Available = lazy(() => import("./pages/Available"));
 const AddDonor = lazy(() => import("./pages/AddDonor"));
 const About = lazy(() => import("./pages/About"));
@@ -46,6 +47,14 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <Donors />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/donors/:id"
+              element={
+                <ProtectedRoute>
+                  <DonorProfile />
                 </ProtectedRoute>
               }
             />

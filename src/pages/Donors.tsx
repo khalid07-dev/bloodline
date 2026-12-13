@@ -10,7 +10,6 @@ export default function Donors() {
   const [params, setParams] = useSearchParams();
   const [donors, setDonors] = useState<Donor[]>([]);
   const [loading, setLoading] = useState(true);
-  const [version, setVersion] = useState(0);
 
   const blood = params.get("blood") ?? "";
   const district = params.get("district") ?? "";
@@ -20,7 +19,7 @@ export default function Donors() {
   useEffect(() => {
     setLoading(true);
     fetchDonors().then(setDonors).catch(() => setDonors([])).finally(() => setLoading(false));
-  }, [version]);
+  }, []);
 
   const set = (key: string, value: string) => {
     const next = new URLSearchParams(params);
@@ -108,7 +107,7 @@ export default function Donors() {
         ) : (
           <div className="flex flex-col gap-3">
             {filtered.map((d, i) => (
-              <DonorCard key={d.id} donor={d} tone={i % 2 === 1} onChanged={() => setVersion((v) => v + 1)} />
+              <DonorCard key={d.id} donor={d} tone={i % 2 === 1} />
             ))}
           </div>
         )}

@@ -14,6 +14,9 @@ export interface Donor {
   last_donation_date: string | null;
   donation_count: number;
   photo_url: string | null;
+  father_name: string | null;
+  mother_name: string | null;
+  alt_phone: string | null;
   created_at: string;
 }
 
@@ -26,6 +29,9 @@ export interface DonorInput {
   last_donation_date: string | null;
   donation_count: number;
   photo_url: string | null;
+  father_name: string | null;
+  mother_name: string | null;
+  alt_phone: string | null;
 }
 
 export const DISTRICTS = [
@@ -73,6 +79,9 @@ function toDonor(row: Record<string, unknown>): Donor {
     last_donation_date: (row.last_donation_date as string | null) ?? null,
     donation_count: Number(row.donation_count ?? 0),
     photo_url: (row.photo_url as string | null) ?? null,
+    father_name: (row.father_name as string | null) ?? null,
+    mother_name: (row.mother_name as string | null) ?? null,
+    alt_phone: (row.alt_phone as string | null) ?? null,
     created_at: String(row.created_at ?? new Date().toISOString()),
   };
 }

@@ -9,12 +9,11 @@ import { EmptyState, LoadingState } from "../components/Shared";
 export default function Available() {
   const [donors, setDonors] = useState<Donor[]>([]);
   const [loading, setLoading] = useState(true);
-  const [version, setVersion] = useState(0);
 
   useEffect(() => {
     setLoading(true);
     fetchDonors().then(setDonors).catch(() => setDonors([])).finally(() => setLoading(false));
-  }, [version]);
+  }, []);
 
   const available = useMemo(
     () => sortByDaysLeft(donors.filter((d) => isAvailable(d.last_donation_date))),
@@ -44,7 +43,7 @@ export default function Available() {
         ) : (
           <div className="flex flex-col gap-3">
             {available.map((d, i) => (
-              <DonorCard key={d.id} donor={d} tone={i % 2 === 1} onChanged={() => setVersion((v) => v + 1)} />
+              <DonorCard key={d.id} donor={d} tone={i % 2 === 1} />
             ))}
           </div>
         )}

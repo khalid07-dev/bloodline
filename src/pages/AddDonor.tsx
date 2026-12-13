@@ -41,6 +41,9 @@ export default function AddDonor() {
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [fatherName, setFatherName] = useState("");
+  const [motherName, setMotherName] = useState("");
+  const [altPhone, setAltPhone] = useState("");
   const [blood, setBlood] = useState<BloodGroup>("O+");
   const [district, setDistrict] = useState("রাজশাহী");
   const [address, setAddress] = useState("");
@@ -58,6 +61,9 @@ export default function AddDonor() {
       if (!d) { setLoaded(true); return; }
       setName(d.name);
       setPhone(d.phone);
+      setFatherName(d.father_name ?? "");
+      setMotherName(d.mother_name ?? "");
+      setAltPhone(d.alt_phone ?? "");
       setBlood(d.blood_group);
       setDistrict(d.district || "রাজশাহী");
       setAddress(d.address);
@@ -84,12 +90,20 @@ export default function AddDonor() {
     if (!name.trim()) { setError("নাম দিন।"); return; }
     const phoneErr = validatePhone(phone);
     if (phoneErr) { setError(phoneErr); return; }
+    if (altPhone.trim()) {
+      const altErr = validatePhone(altPhone);
+      if (altErr) { setError(`বিকল্প নম্বর: ${altErr}`); return; }
+      if (altPhone.trim() === phone.trim()) { setError("বিকল্প নম্বর মূল নম্বরের মতো হতে পারবে না।"); return; }
+    }
     if (!neverDonated && !lastDate) { setError("শেষ রক্তদানের তারিখ দিন, অথবা ‘কখনো রক্ত দেননি’ বেছে নিন।"); return; }
     if (!neverDonated && lastDate > todayIso()) { setError("শেষ দানের তারিখ ভবিষ্যতের হতে পারে না।"); return; }
 
     const input: DonorInput = {
       name: name.trim(),
       phone: phone.trim(),
+      father_name: fatherName.trim() || null,
+      mother_name: motherName.trim() || null,
+      alt_phone: altPhone.trim() || null,
       blood_group: blood,
       district,
       address: address.trim(),
@@ -161,6 +175,23 @@ export default function AddDonor() {
           <label className="mb-1 block text-sm font-bold text-slate-700">মোবাইল নম্বর *</label>
           <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="01XXXXXXXXX" inputMode="tel" className={inputCls} />
           <p className="mt-1 text-xs text-slate-400">প্রয়োজনে এই নম্বরে কল করা হবে।</p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1 block text-sm font-bold text-slate-700">বাবার নাম</label>
+            <input value={fatherName} onChange={(e) => setFatherName(e.target.value)} placeholder="বাবার নাম" className={inputCls} />
+          </div>
+          <div>
+            <label className="mb-1 block text-sm font-bold text-slate-700">মায়ের নাম</label>
+            <input value={motherName} onChange={(e) => setMotherName(e.target.value)} placeholder="মায়ের নাম" className={inputCls} />
+          </div>
+        </div>
+
+        <div>
+          <label className="mb-1 block text-sm font-bold text-slate-700">বিকল্প মোবাইল নম্বর (ঐচ্ছিক)</label>
+          <input value={altPhone} onChange={(e) => setAltPhone(e.target.value)} placeholder="01XXXXXXXXX" inputMode="tel" className={inputCls} />
+          <p className="mt-1 text-xs text-slate-400">মূল নম্বরে না পেলে এই নম্বরে যোগাযোগ করা যাবে।</p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
